@@ -10,11 +10,18 @@ app = Flask(__name__)
 app.config["SECRET_KEY"] = "resume_builder_secret"
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///database.db"
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
-app.config["UPLOAD_FOLDER"] = "static/uploads"
 
-db.init_app(app)
+# -----------------------------
+# PHOTO UPLOAD (Vercel Compatible)
+# -----------------------------
+photo_path = None
 
-os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
+photo = request.files.get("photo")
+
+# Vercel uses a read-only filesystem,
+# so uploaded images are not saved locally.
+# Photo upload is disabled for deployment.
+
 
 # -----------------------------
 # HOME PAGE
@@ -104,18 +111,6 @@ def generate():
     photo = request.files.get("photo")
     photo_path = None
 
-    if photo and photo.filename:
-
-        filename = photo.filename
-
-        save_path = os.path.join(
-            app.config["UPLOAD_FOLDER"],
-            filename
-        )
-
-        photo.save(save_path)
-
-        photo_path = "/" + save_path.replace("\\", "/")
 
     # -----------------------------
     # SEND DATA TO TEMPLATE

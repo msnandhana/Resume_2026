@@ -1,5 +1,4 @@
 from flask import Flask, render_template, request
-from models import db
 import os
 
 app = Flask(__name__)
@@ -155,11 +154,6 @@ def generate():
     return render_template(page, data=data)
 
 
-# -----------------------------
-# CREATE DATABASE
-# -----------------------------
-with app.app_context():
-    db.create_all()
 
 
 # -----------------------------

@@ -2,148 +2,507 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Generated Resume</title>
 
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>{{ data.name }} Resume</title>
+
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+
 </head>
+
 
 <body>
 
-<div class="resume-container" id="resume-content">
 
-    <div class="resume-header">
-        <h1>{{ data.name }}</h1>
-        <h3>{{ data.title }}</h3>
+<div class="resume-container {{ data.template }}">
 
-        <p>
-            {{ data.email }} |
-            {{ data.phone }} |
-            {{ data.location }}
-        </p>
 
-        <p>{{ data.linkedin }}</p>
-    </div>
 
-    <hr>
+<!-- HEADER -->
 
-    {% if data.summary %}
-    <div class="resume-section">
-        <h2>Professional Summary</h2>
-        <p>{{ data.summary }}</p>
-    </div>
-    {% endif %}
+<div class="resume-header">
 
-    {% if data.experience and data.experience[0] %}
-    <div class="resume-section">
-        <h2>Experience</h2>
 
-        <ul>
-            {% for exp in data.experience %}
-            {% if exp %}
-            <li>{{ exp }}</li>
-            {% endif %}
-            {% endfor %}
-        </ul>
-    </div>
-    {% endif %}
 
-    {% if data.education and data.education[0] %}
-    <div class="resume-section">
-        <h2>Education</h2>
+{% if data.photo %}
 
-        <ul>
-            {% for edu in data.education %}
-            {% if edu %}
-            <li>{{ edu }}</li>
-            {% endif %}
-            {% endfor %}
-        </ul>
-    </div>
-    {% endif %}
+<img 
+src="{{ data.photo }}"
+class="profile-photo">
 
-    {% if data.skills and data.skills[0] %}
-    <div class="resume-section">
-        <h2>Skills</h2>
+{% endif %}
 
-        <ul>
-            {% for skill in data.skills %}
-            {% if skill %}
-            <li>{{ skill }}</li>
-            {% endif %}
-            {% endfor %}
-        </ul>
-    </div>
-    {% endif %}
 
-    {% if data.strengths %}
-    <div class="resume-section">
-        <h2>Strengths</h2>
 
-        <ul>
-            {% for item in data.strengths.split('\n') %}
-            {% if item.strip() %}
-            <li>{{ item }}</li>
-            {% endif %}
-            {% endfor %}
-        </ul>
-    </div>
-    {% endif %}
+<div>
 
-    {% if data.projects and data.projects[0] %}
-    <div class="resume-section">
-        <h2>Projects</h2>
 
-        <ul>
-            {% for project in data.projects %}
-            {% if project %}
-            <li>{{ project }}</li>
-            {% endif %}
-            {% endfor %}
-        </ul>
-    </div>
-    {% endif %}
+<h1>
+{{ data.name }}
+</h1>
 
-    {% if data.certifications %}
-    <div class="resume-section">
-        <h2>Certifications</h2>
-        <p style="white-space: pre-line;">
-            {{ data.certifications }}
-        </p>
-    </div>
-    {% endif %}
 
-    {% if data.achievements %}
-    <div class="resume-section">
-        <h2>Achievements</h2>
-        <p style="white-space: pre-line;">
-            {{ data.achievements }}
-        </p>
-    </div>
-    {% endif %}
+<h3>
+{{ data.title }}
+</h3>
 
-    {% if data.languages %}
-    <div class="resume-section">
-        <h2>Languages</h2>
-        <p style="white-space: pre-line;">
-            {{ data.languages }}
-        </p>
-    </div>
-    {% endif %}
+
+
+<p>
+
+{% if data.email %}
+{{ data.email }}
+{% endif %}
+
+{% if data.phone %}
+ | {{ data.phone }}
+{% endif %}
+
+</p>
+
+
+
+<p>
+
+{% if data.location %}
+{{ data.location }}
+{% endif %}
+
+
+{% if data.linkedin %}
+<br>
+{{ data.linkedin }}
+{% endif %}
+
+
+</p>
+
+
 
 </div>
 
-<div class="download-section">
-    <button onclick="downloadPDF()" class="download-btn">
-        Download Resume
-    </button>
+
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
-<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+
+
+
+
+<!-- SUMMARY -->
+
+{% if data.summary %}
+
+<section>
+
+<h2>
+Professional Summary
+</h2>
+
+
+<p>
+{{ data.summary }}
+</p>
+
+
+</section>
+
+{% endif %}
+
+
+
+
+
+
+
+
+<!-- SKILLS -->
+
+{% if data.skills %}
+
+<section>
+
+
+<h2>
+Skills
+</h2>
+
+
+
+<ul>
+
+
+{% for skill in data.skills %}
+
+
+{% if skill.strip() %}
+
+<li>
+{{ skill }}
+</li>
+
+
+{% endif %}
+
+
+{% endfor %}
+
+
+
+</ul>
+
+
+</section>
+
+
+{% endif %}
+
+
+
+
+
+
+
+
+
+<!-- EXPERIENCE -->
+
+
+{% if data.experience %}
+
+
+<section>
+
+
+<h2>
+Experience
+</h2>
+
+
+
+{% for exp in data.experience %}
+
+
+{% if exp.strip() %}
+
+
+<div class="item">
+
+
+<p>
+{{ exp }}
+</p>
+
+
+</div>
+
+
+{% endif %}
+
+
+
+{% endfor %}
+
+
+
+</section>
+
+
+{% endif %}
+
+
+
+
+
+
+
+
+
+<!-- EDUCATION -->
+
+
+{% if data.education %}
+
+
+<section>
+
+
+<h2>
+Education
+</h2>
+
+
+
+{% for edu in data.education %}
+
+
+
+{% if edu.strip() %}
+
+
+<div class="item">
+
+
+<p>
+{{ edu }}
+</p>
+
+
+</div>
+
+
+
+{% endif %}
+
+
+
+{% endfor %}
+
+
+
+</section>
+
+
+{% endif %}
+
+
+
+
+
+
+
+
+
+<!-- PROJECTS -->
+
+
+{% if data.projects %}
+
+
+<section>
+
+
+<h2>
+Projects
+</h2>
+
+
+
+{% for project in data.projects %}
+
+
+
+{% if project.strip() %}
+
+
+<div class="item">
+
+
+<p>
+{{ project }}
+</p>
+
+
+</div>
+
+
+{% endif %}
+
+
+
+{% endfor %}
+
+
+
+</section>
+
+
+{% endif %}
+
+
+
+
+
+
+
+
+
+<!-- STRENGTHS -->
+
+
+{% if data.strengths %}
+
+
+<section>
+
+
+<h2>
+Strengths
+</h2>
+
+
+<p>
+
+{{ data.strengths }}
+
+</p>
+
+
+</section>
+
+
+{% endif %}
+
+
+
+
+
+
+
+
+
+<!-- CERTIFICATIONS -->
+
+
+{% if data.certifications %}
+
+
+<section>
+
+
+<h2>
+Certifications
+</h2>
+
+
+<p>
+
+{{ data.certifications }}
+
+</p>
+
+
+</section>
+
+
+{% endif %}
+
+
+
+
+
+
+
+
+
+<!-- ACHIEVEMENTS -->
+
+
+{% if data.achievements %}
+
+
+<section>
+
+
+<h2>
+Achievements
+</h2>
+
+
+<p>
+
+{{ data.achievements }}
+
+</p>
+
+
+</section>
+
+
+{% endif %}
+
+
+
+
+
+
+
+
+
+<!-- LANGUAGES -->
+
+
+{% if data.languages %}
+
+
+<section>
+
+
+<h2>
+Languages
+</h2>
+
+
+<p>
+
+{{ data.languages }}
+
+</p>
+
+
+</section>
+
+
+{% endif %}
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+<!-- DOWNLOAD BUTTON -->
+
+
+<div class="resume-actions">
+
+
+<button 
+onclick="window.print()">
+
+Download / Print PDF
+
+</button>
+
+
+<a href="/">
+Create New Resume
+
+</a>
+
+
+</div>
+
+
+
+
+
+
 
 </body>
+
 </html>

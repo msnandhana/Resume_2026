@@ -1,36 +1,135 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Resume Builder</title>
 
-    <link rel="stylesheet"
-    href="{{ url_for('static', filename='style.css') }}">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Resume Builder Pro</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+href="https://fonts.gstatic.com"
+crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+rel="stylesheet">
+
 </head>
 
 <body>
 
-<div class="home-page">
+<section class="hero">
 
-    <div class="home-card">
+<div class="hero-left">
 
-        <h1>Welcome to Resume Builder</h1>
+<span class="badge">
+🚀 AI Powered Resume Builder
+</span>
 
-        <p>
-            Create Professional ATS-Friendly Resumes
-            Easily and Quickly
-        </p>
+<h1>
 
-        <a href="/form">
-            <button class="start-btn">
-                Start Building
-            </button>
-        </a>
+Create a
 
-    </div>
+<span>Professional Resume</span>
+
+in Minutes
+
+</h1>
+
+<p>
+
+Build beautiful ATS-friendly resumes with multiple
+professional templates, AI-powered summaries,
+and one-click PDF download.
+
+</p>
+
+<div class="hero-buttons">
+
+<a href="/create">
+
+<button class="start-btn">
+
+🚀 Start Building
+
+</button>
+
+</a>
 
 </div>
 
+<div class="stats">
+
+<div>
+
+<h2>15K+</h2>
+
+<p>Users</p>
+
+</div>
+
+<div>
+
+<h2>4.9★</h2>
+
+<p>Rating</p>
+
+</div>
+
+<div>
+
+<h2>100%</h2>
+
+<p>Free</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="hero-right">
+
+<div class="circle"></div>
+
+<img
+
+class="avatar"
+
+src="{{ url_for('static', filename='images/avatar.png') }}"
+
+alt="Avatar">
+
+<div class="floating card1">
+
+🤖 AI
+
+</div>
+
+<div class="floating card2">
+
+📄 Resume
+
+</div>
+
+<div class="floating card3">
+
+✅ ATS
+
+</div>
+
+</div>
+
+</section>
+
 </body>
+
 </html>

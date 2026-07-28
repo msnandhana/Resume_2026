@@ -1,87 +1,171 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Resume Builder Form</title>
+<title>Resume Builder</title>
 
 <link rel="stylesheet"
 href="{{ url_for('static', filename='style.css') }}">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+rel="stylesheet">
+
 </head>
 
-<body>
 
-<div class="container">
+<body class="form-page">
 
-<h1>Resume Builder</h1>
 
-<form action="/generate" method="POST">
+<div class="form-container">
 
-<!-- Personal Info -->
+
+<div class="form-header">
+
+<h1>Create Your Professional Resume</h1>
+
+<p>Build a modern, recruiter-ready resume in just a few minutes.</p>
+
+
+
+<form action="/generate"
+method="POST"
+enctype="multipart/form-data">
+
+
+
+<!-- PERSONAL INFORMATION -->
 
 <div class="card">
 
-<h2>Personal Information</h2>
+<h2>👤 Personal Information</h2>
 
-<input type="text"
+
+<div class="two-column">
+
+
+<input 
+type="text"
 name="name"
 placeholder="Full Name"
 required>
 
-<input type="text"
+
+<input
+type="text"
 name="title"
-placeholder="Job Title">
+placeholder="Job Title"
+required>
 
-<input type="email"
+
+<input
+type="email"
 name="email"
-placeholder="Email">
+placeholder="Email Address"
+required>
 
-<input type="text"
+
+<input
+type="text"
 name="phone"
-placeholder="Phone">
+placeholder="Phone Number">
 
-<input type="text"
+
+<input
+type="text"
 name="location"
 placeholder="Location">
 
-<input type="text"
+
+<input
+type="text"
 name="linkedin"
-placeholder="LinkedIn URL">
+placeholder="LinkedIn Profile URL">
+
 
 </div>
 
-<!-- Summary -->
+
+<label class="upload-box">
+
+📷 Upload Profile Photo
+
+<input
+type="file"
+name="photo"
+accept="image/png,image/jpeg,image/jpg">
+
+</label>
+
+
+</div>
+
+
+
+
+
+<!-- SUMMARY -->
+
 
 <div class="card">
 
-<h2>Professional Summary</h2>
+
+<h2>📝 Professional Summary</h2>
+
 
 <textarea
+
 name="summary"
+
+id="summary"
+
 rows="5"
-placeholder="Professional Summary"></textarea>
+
+placeholder="Write your professional summary">
+
+</textarea>
+
+
+
+<button
+
+type="button"
+
+class="ai-btn"
+
+onclick="generateSummary()">
+
+🤖 Generate AI Summary
+
+</button>
+
 
 </div>
 
-<!-- Experience -->
+
+<!-- EXPERIENCE -->
 
 <div class="card">
 
-<h2>Experience</h2>
+<h2>💼 Experience</h2>
 
 <div id="experience-container">
 
-<textarea
-name="experience"
-rows="4"
-placeholder="Company | Role | Description">
-</textarea>
+    <textarea
+    name="experience"
+    rows="4"
+    placeholder="Company Name | Role | Responsibilities">
+    </textarea>
 
 </div>
 
 <button
 type="button"
+class="add-btn"
 onclick="addExperience()">
 
 + Add Experience
@@ -90,147 +174,403 @@ onclick="addExperience()">
 
 </div>
 
-<!-- Education -->
+<!-- EDUCATION -->
+
 
 <div class="card">
 
-<h2>Education</h2>
+
+<h2>🎓 Education</h2>
+
 
 <div id="education-container">
 
+
 <textarea
+
 name="education"
+
 rows="3"
+
 placeholder="Degree | College | Year">
+
 </textarea>
+
 
 </div>
 
+
+
 <button
+
 type="button"
+
+class="add-btn"
+
 onclick="addEducation()">
 
 + Add Education
 
 </button>
 
+
 </div>
 
-<!-- Skills -->
+
+
+
+
+
+
+<!-- SKILLS -->
+
 
 <div class="card">
 
-<h2>Skills</h2>
+
+<h2>💻 Skills</h2>
+
 
 <div id="skills-container">
 
-<input type="text"
+
+<input
+
+type="text"
+
 name="skills"
+
 placeholder="Enter Skill">
+
 
 </div>
 
+
+
 <button
+
 type="button"
+
+class="add-btn"
+
 onclick="addSkill()">
 
 + Add Skill
 
 </button>
 
-</div>
-
-<!-- Strengths -->
-
-<div class="card">
-
-<h2>Strengths</h2>
-
-<textarea
-name="strengths"
-rows="5"
-placeholder="Quick Learner, Team Player"></textarea>
 
 </div>
 
-<!-- Projects -->
+
+
+
+
+
+
+<!-- PROJECTS -->
+
 
 <div class="card">
 
-<h2>Projects</h2>
+
+<h2>🚀 Projects</h2>
+
 
 <div id="projects-container">
 
+
 <textarea
+
 name="projects"
+
 rows="4"
-placeholder="Project Name | Description">
+
+placeholder="Project Name | Technologies Used | Description">
+
 </textarea>
+
 
 </div>
 
+
+
 <button
+
 type="button"
+
+class="add-btn"
+
 onclick="addProject()">
 
 + Add Project
 
 </button>
 
+
 </div>
 
-<!-- Certifications -->
+
+
+
+
+
+
+<!-- CERTIFICATIONS -->
+
 
 <div class="card">
 
-<h2>Certifications</h2>
+
+<h2>🏆 Certifications</h2>
+
 
 <textarea
+
 name="certifications"
-rows="5"
-placeholder="Certification Details"></textarea>
 
-</div>
-
-<!-- Achievements -->
-
-<div class="card">
-
-<h2>Achievements</h2>
-
-<textarea
-name="achievements"
-rows="5"
-placeholder="Achievements"></textarea>
-
-</div>
-
-<!-- Languages -->
-
-<div class="card">
-
-<h2>Languages</h2>
-
-<textarea
-name="languages"
 rows="4"
-placeholder="English, Malayalam"></textarea>
+
+placeholder="Certification Name | Platform | Year">
+
+</textarea>
+
 
 </div>
+
+
+
+
+
+
+
+<!-- ACHIEVEMENTS -->
+
+
+<div class="card">
+
+
+<h2>🥇 Achievements</h2>
+
+
+<textarea
+
+name="achievements"
+
+rows="4"
+
+placeholder="Enter achievements">
+
+</textarea>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- STRENGTHS -->
+
+
+<div class="card">
+
+
+<h2>💪 Strengths</h2>
+
+
+<textarea
+
+name="strengths"
+
+rows="4"
+
+placeholder="Problem Solving&#10;Quick Learner&#10;Team Work">
+
+</textarea>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- LANGUAGES -->
+
+
+<div class="card">
+
+
+<h2>🌍 Languages</h2>
+
+
+<textarea
+
+name="languages"
+
+rows="3"
+
+placeholder="English&#10;Malayalam&#10;Hindi">
+
+</textarea>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- TEMPLATE SELECT -->
+
+
+<div class="card">
+
+
+<h2>🎨 Choose Resume Template</h2>
+
+
+
+<input
+
+type="hidden"
+
+name="template"
+
+id="template"
+
+value="modern">
+
+
+
+
+
+<div class="template-grid">
+
+
+
+<div
+
+class="template-card active"
+
+onclick="selectTemplate('modern',this)">
+
+
+<h3>Professional</h3>
+<p>Modern Resume</p>
+
+
+</div>
+
+
+
+
+
+<div
+
+class="template-card"
+
+onclick="selectTemplate('classic',this)">
+
+
+<h3>Executive</h3>
+<p>Black & White</p>
+
+
+</div>
+
+
+
+
+
+<div
+
+class="template-card"
+
+onclick="selectTemplate('minimal',this)">
+
+
+<h3>Minimal</h3>
+
+<p>ATS Friendly</p>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+<!-- SUBMIT -->
+
+
+<div class="generate-section">
+
 
 <button
 type="submit"
 class="generate-btn">
 
-Generate Resume
+📄 Generate Professional Resume
 
 </button>
 
-</form>
 
 </div>
 
+
+
+</form>
+
+
+</div>
+
+
+
+
+
 <script src="{{ url_for('static', filename='script.js') }}"></script>
 
+<div class="form-footer">
+
+✨ Fill all details carefully for the best looking professional resume.
+
+</div>
+
+<script>
+
+function addExperience(){
+
+    let container = document.getElementById("experience-container");
+
+    let textarea = document.createElement("textarea");
+
+    textarea.name = "experience";
+
+    textarea.rows = 4;
+
+    textarea.placeholder =
+    "Company Name | Role | Responsibilities";
+
+
+    container.appendChild(textarea);
+
+}
+
+</script>
+
+
 </body>
+
 </html>

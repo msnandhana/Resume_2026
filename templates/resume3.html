@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>{{ data.name }} Resume</title>
+
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+
+</head>
+
+
+<body>
+
+
+<!-- RESUME AREA -->
+
+<div id="resume" class="resume-container minimal">
+
+
+<center>
+
+
+{% if data.photo %}
+
+<img src="{{ data.photo }}" class="profile-photo">
+
+<br><br>
+
+{% endif %}
+
+
+
+<h1>{{ data.name }}</h1>
+
+
+{% if data.title %}
+
+<h3>{{ data.title }}</h3>
+
+{% endif %}
+
+
+
+<p>
+
+{{ data.email }}
+
+{% if data.phone %}
+
+| {{ data.phone }}
+
+{% endif %}
+
+</p>
+
+
+
+{% if data.location %}
+
+<p>{{ data.location }}</p>
+
+{% endif %}
+
+
+
+{% if data.linkedin %}
+
+<p>{{ data.linkedin }}</p>
+
+{% endif %}
+
+
+
+</center>
+
+
+<hr>
+
+
+
+
+
+<!-- SUMMARY -->
+
+{% if data.summary %}
+
+<div class="resume-section">
+
+
+<h2>Professional Summary</h2>
+
+
+<p>
+
+{{ data.summary }}
+
+</p>
+
+
+</div>
+
+{% endif %}
+
+
+
+
+
+
+
+
+<!-- SKILLS -->
+
+{% if data.skills %}
+
+
+<div class="resume-section">
+
+
+<h2>Skills</h2>
+
+
+<div class="skill-box">
+
+
+{% for skill in data.skills %}
+
+
+<span class="skill-tag">
+
+{{ skill }}
+
+</span>
+
+
+{% endfor %}
+
+
+</div>
+
+
+</div>
+
+
+{% endif %}
+
+
+
+
+
+
+
+
+
+<!-- EXPERIENCE -->
+
+
+{% if data.experience %}
+
+
+<div class="resume-section">
+
+
+<h2>Experience</h2>
+
+
+
+{% for exp in data.experience %}
+
+
+
+<div class="project-card">
+
+
+<ul>
+
+
+{% for line in exp.split('\n') %}
+
+
+{% if line.strip() %}
+
+
+<li>{{ line }}</li>
+
+
+{% endif %}
+
+
+{% endfor %}
+
+
+</ul>
+
+
+</div>
+
+
+
+{% endfor %}
+
+
+
+</div>
+
+
+{% endif %}
+
+
+
+
+
+
+
+
+
+<!-- EDUCATION -->
+
+
+{% if data.education %}
+
+
+<div class="resume-section">
+
+
+<h2>Education</h2>
+
+
+{% for edu in data.education %}
+
+
+<div class="edu-card">
+
+
+<ul>
+
+
+{% for line in edu.split('\n') %}
+
+
+{% if line.strip() %}
+
+
+<li>{{ line }}</li>
+
+
+{% endif %}
+
+
+{% endfor %}
+
+
+</ul>
+
+
+</div>
+
+
+{% endfor %}
+
+
+</div>
+
+
+{% endif %}
+
+
+
+
+
+
+
+
+
+<!-- PROJECTS -->
+
+
+{% if data.projects %}
+
+
+<div class="resume-section">
+
+
+<h2>Projects</h2>
+
+
+
+{% for project in data.projects %}
+
+
+<div class="project-card">
+
+
+<ul>
+
+
+{% for line in project.split('\n') %}
+
+
+{% if line.strip() %}
+
+
+<li>{{ line }}</li>
+
+
+{% endif %}
+
+
+{% endfor %}
+
+
+</ul>
+
+
+</div>
+
+
+
+{% endfor %}
+
+
+</div>
+
+
+{% endif %}
+
+
+
+
+
+
+
+
+
+<!-- CERTIFICATIONS -->
+
+
+{% if data.certifications %}
+
+
+<div class="resume-section">
+
+
+<h2>Certifications</h2>
+
+
+<ul>
+
+
+{% for cert in data.certifications %}
+
+
+<li>{{ cert }}</li>
+
+
+{% endfor %}
+
+
+</ul>
+
+
+</div>
+
+
+{% endif %}
+
+
+
+
+
+
+
+
+
+<!-- ACHIEVEMENTS -->
+
+
+{% if data.achievements %}
+
+
+<div class="resume-section">
+
+
+<h2>Achievements</h2>
+
+
+<ul>
+
+
+{% for ach in data.achievements %}
+
+
+<li>{{ ach }}</li>
+
+
+{% endfor %}
+
+
+</ul>
+
+
+</div>
+
+
+{% endif %}
+
+
+<!-- STRENGTHS -->
+
+
+{% if data.strengths %}
+
+
+<div class="resume-section">
+
+
+<h2>Strengths</h2>
+
+
+<ul>
+
+
+{% for strength in data.strengths %}
+
+
+<li>{{ strength }}</li>
+
+
+{% endfor %}
+
+
+</ul>
+
+
+</div>
+
+
+{% endif %}
+
+
+
+
+
+
+
+
+
+<!-- LANGUAGES -->
+
+
+{% if data.languages %}
+
+
+<div class="resume-section">
+
+
+<h2>Languages</h2>
+
+
+<ul>
+
+
+{% for language in data.languages %}
+
+
+<li>{{ language }}</li>
+
+
+{% endfor %}
+
+
+</ul>
+
+
+</div>
+
+
+{% endif %}
+
+
+
+
+
+</div>
+
+
+
+<!-- DOWNLOAD BUTTON -->
+
+
+<div class="download-area no-print">
+
+
+<button class="download-btn" onclick="downloadPDF()">
+
+
+📄 Download Professional Resume
+
+
+</button>
+
+
+</div>
+
+<div class="website-footer no-print">
+
+    <p>
+        ✨ Thank you for visiting Nandhana's Resume Builder Website!
+    </p>
+
+    <p>
+        We hope this resume builder helped you create a professional resume.
+        Wishing you all the very best for your career and future opportunities.
+    </p>
+
+    <p>
+        © 2026 Nandhana MS. All Rights Reserved.
+    </p>
+
+</div>
+
+<!-- DOWNLOAD POPUP -->
+
+
+<div id="downloadPopup" class="popup">
+
+
+<div class="popup-content">
+
+
+<div class="popup-icon">
+
+🎉
+
+</div>
+
+
+
+<h2>PDF Downloaded Successfully!</h2>
+
+
+<p>
+
+Your professional resume has been downloaded successfully.
+
+</p>
+
+
+
+<button onclick="closePopup()">
+
+OK
+
+</button>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<script>
+
+
+function downloadPDF(){
+
+
+const resume = document.getElementById("resume");
+
+
+const button = document.querySelector(".download-area");
+
+
+
+button.style.display = "none";
+
+
+
+const options = {
+
+
+margin:0.5,
+
+
+filename:"{{ data.name }}_Resume.pdf",
+
+
+
+image:{
+
+type:"jpeg",
+
+quality:1
+
+},
+
+
+
+html2canvas:{
+
+
+scale:3,
+
+useCORS:true
+
+
+},
+
+
+
+jsPDF:{
+
+
+unit:"in",
+
+format:"a4",
+
+orientation:"portrait"
+
+
+},
+
+
+
+pagebreak:{
+
+
+mode:["avoid-all"]
+
+
+}
+
+
+};
+
+
+
+
+
+html2pdf()
+
+.set(options)
+
+.from(resume)
+
+.save()
+
+
+
+.then(()=>{
+
+
+button.style.display="flex";
+
+
+document.getElementById("downloadPopup").style.display="flex";
+
+
+});
+
+
+}
+
+
+
+
+
+
+
+function closePopup(){
+
+
+document.getElementById("downloadPopup").style.display="none";
+
+
+}
+
+
+
+</script>
+
+
+
+</body>
+
+</html>

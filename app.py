@@ -16,7 +16,6 @@ app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 # -----------------------------
 photo_path = None
 
-photo = request.files.get("photo")
 
 # Vercel uses a read-only filesystem,
 # so uploaded images are not saved locally.

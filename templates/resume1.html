@@ -6,171 +6,155 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>{{ data.name }} Resume</title>
+<title>{{ data.name }} - Resume</title>
 
 <link rel="stylesheet"
 href="{{ url_for('static', filename='style.css') }}">
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-
 </head>
-
 
 <body>
 
-
-<!-- Resume Container -->
+<!-- ==========================
+     RESUME CONTAINER
+========================== -->
 
 <div id="resume" class="resume-container modern">
 
-
-<!-- Header -->
+<!-- ==========================
+     HEADER
+========================== -->
 
 <div class="resume-header">
 
+    <div class="header-content">
 
-{% if data.photo %}
+        <h1>{{ data.name }}</h1>
 
-<img 
-src="{{ data.photo }}" 
-class="profile-photo">
+        <h3>{{ data.title }}</h3>
 
-{% endif %}
+        <p>
 
+            {{ data.email }}
 
+            {% if data.phone %}
+            | {{ data.phone }}
+            {% endif %}
 
-<div class="header-content">
+        </p>
 
+        {% if data.location %}
+        <p>{{ data.location }}</p>
+        {% endif %}
 
-<h1>{{ data.name }}</h1>
+        {% if data.linkedin %}
+        <p>{{ data.linkedin }}</p>
+        {% endif %}
 
-
-<h3>{{ data.title }}</h3>
-
-
-<p>
-
-{{ data.email }}
-
-{% if data.phone %}
-|
-{{ data.phone }}
-{% endif %}
-
-</p>
-
-
-{% if data.location %}
-
-<p>
-{{ data.location }}
-</p>
-
-{% endif %}
-
-
-
-{% if data.linkedin %}
-
-<p>
-{{ data.linkedin }}
-</p>
-
-{% endif %}
-
-
+    </div>
 
 </div>
 
-
-</div>
-
-
-
-<!-- Professional Summary -->
-
+<!-- ==========================
+     PROFESSIONAL SUMMARY
+========================== -->
 
 {% if data.summary %}
 
-
 <div class="resume-section">
 
+    <h2>Professional Summary</h2>
 
-<h2>
-Professional Summary
-</h2>
-
-
-<p>
-{{ data.summary }}
-</p>
-
+    <p>{{ data.summary }}</p>
 
 </div>
 
-
 {% endif %}
 
-
-
-<!-- Skills -->
-
+<!-- ==========================
+     SKILLS
+========================== -->
+<!-- ==========================
+     SKILLS
+========================== -->
 
 {% if data.skills %}
 
-
 <div class="resume-section">
 
+    <h2>Skills</h2>
 
-<h2>
-Skills
-</h2>
+    <div class="skills-container">
 
+        {% for skill in data.skills %}
 
-<div class="skill-box">
+            {% if skill.strip() %}
 
+            <div class="skill-tag">
+                {{ skill }}
+            </div>
 
-{% for skill in data.skills %}
+            {% endif %}
 
+        {% endfor %}
 
-{% if skill.strip() %}
+    </div>
 
-
-<span class="skill-tag">
-
-{{ skill }}
-
-</span>
-
+</div>
 
 {% endif %}
 
 
-{% endfor %}
-
-
-</div>
-
-
-</div>
-
-
-{% endif %}
-
-<!-- Experience -->
-
+<!-- ==========================
+     EXPERIENCE
+========================== -->
 
 {% if data.experience %}
 
+<div class="resume-section">
 
-<div class="experience-section">
-
-    <h3>Experience</h3>
+    <h2>Experience</h2>
 
     {% for exp in data.experience %}
+
+        {% if exp.strip() %}
+
         <div class="experience-item">
-            {{ exp }}
+
+            <p>{{ exp }}</p>
+
         </div>
+
+        {% endif %}
+
+    {% endfor %}
+
+</div>
+
+{% endif %}
+
+<!-- ==========================
+     EDUCATION
+========================== -->
+
+{% if data.education %}
+
+<div class="resume-section">
+
+    <h2>Education</h2>
+
+    {% for edu in data.education %}
+
+        {% if edu.strip() %}
+
+        <div class="education-item">
+
+            <p>{{ edu }}</p>
+
+        </div>
+
+        {% endif %}
+
     {% endfor %}
 
 </div>
@@ -178,110 +162,37 @@ Skills
 {% endif %}
 
 
-
-<!-- Education -->
-
-
-{% if data.education %}
-
-
-<div class="resume-section">
-
-
-<h2>
-Education
-</h2>
-
-
-
-{% for edu in data.education %}
-
-
-{% if edu.strip() %}
-
-
-<div class="education-item">
-
-
-<p>
-{{ edu }}
-</p>
-
-
-</div>
-
-
-{% endif %}
-
-
-
-{% endfor %}
-
-
-
-</div>
-
-
-{% endif %}
-
-
-
-
-
-<!-- Projects -->
-
+<!-- ==========================
+     PROJECTS
+========================== -->
 
 {% if data.projects %}
 
-
 <div class="resume-section">
 
+    <h2>Projects</h2>
 
-<h2>
-Projects
-</h2>
+    {% for project in data.projects %}
 
+        {% if project.strip() %}
 
+        <div class="project-item">
 
+            <p>{{ project }}</p>
 
-{% for project in data.projects %}
+        </div>
 
+        {% endif %}
 
-
-{% if project.strip() %}
-
-
-
-<div class="project-item">
-
-
-
-<p>
-{{ project }}
-</p>
-
-
+    {% endfor %}
 
 </div>
 
-
-
 {% endif %}
 
-
-
-
-{% endfor %}
-
-
-
-
-</div>
-
-
-{% endif %}
-
-<!-- Certifications -->
+<!-- ==========================
+     CERTIFICATIONS
+========================== -->
 
 {% if data.certifications %}
 
@@ -293,7 +204,11 @@ Projects
 
         {% for cert in data.certifications %}
 
+            {% if cert.strip() %}
+
             <li>{{ cert }}</li>
+
+            {% endif %}
 
         {% endfor %}
 
@@ -303,7 +218,10 @@ Projects
 
 {% endif %}
 
-<!-- Achievements -->
+
+<!-- ==========================
+     ACHIEVEMENTS
+========================== -->
 
 {% if data.achievements %}
 
@@ -315,7 +233,11 @@ Projects
 
         {% for achievement in data.achievements %}
 
+            {% if achievement.strip() %}
+
             <li>{{ achievement }}</li>
+
+            {% endif %}
 
         {% endfor %}
 
@@ -325,7 +247,10 @@ Projects
 
 {% endif %}
 
-<!-- Strengths -->
+
+<!-- ==========================
+     STRENGTHS
+========================== -->
 
 {% if data.strengths %}
 
@@ -337,7 +262,11 @@ Projects
 
         {% for strength in data.strengths %}
 
+            {% if strength.strip() %}
+
             <li>{{ strength }}</li>
+
+            {% endif %}
 
         {% endfor %}
 
@@ -347,7 +276,10 @@ Projects
 
 {% endif %}
 
-<!-- Languages -->
+
+<!-- ==========================
+     LANGUAGES
+========================== -->
 
 {% if data.languages %}
 
@@ -359,7 +291,11 @@ Projects
 
         {% for language in data.languages %}
 
+            {% if language.strip() %}
+
             <li>{{ language }}</li>
+
+            {% endif %}
 
         {% endfor %}
 
@@ -369,121 +305,42 @@ Projects
 
 {% endif %}
 
-<div class="download-area">
+<!-- ==========================
+     DOWNLOAD BUTTON
+========================== -->
 
-    <button class="download-btn" onclick="downloadPDF()">
-        📄 Download Resume
+<div class="download-area no-print">
+
+    <button class="download-btn" onclick="window.print()">
+    📄 Download Resume
     </button>
 
 </div>
 
-<div class="website-footer no-print">
+
+<!-- ==========================
+     WEBSITE FOOTER
+========================== -->
+
+<div class="website-footer">
+
+    <p><strong>Thank you for using Nandhana's Resume Builder.</strong></p>
 
     <p>
-        ✨ Thank you for visiting Nandhana's Resume Builder Website!
+        This resume was created using the Resume Builder project
+        developed by <strong>Nandhana MS</strong>.
     </p>
 
     <p>
-        We hope this resume builder helped you create a professional resume.
-        Wishing you all the very best for your career and future opportunities.
-    </p>
-
-    <p>
-        © 2026 Nandhana MS. All Rights Reserved.
+        We wish you success in your career and future opportunities.
     </p>
 
 </div>
 
 
-<div id="downloadPopup" class="popup">
-
-    <div class="popup-content">
-
-        <div class="popup-icon">🎉</div>
-
-        <h2>PDF Downloaded Successfully!</h2>
-
-        <p>Your professional resume has been downloaded successfully.</p>
-
-        <button onclick="closePopup()">
-            OK
-        </button>
-
-    </div>
 
 </div>
-
-
-<script>
-
-
-
-
-function downloadPDF(){
-
-    const element=document.getElementById("resume");
-
-    const button=document.querySelector(".download-area");
-
-    button.style.display="none";
-
-    const options={
-
-        margin:0.35,
-
-        filename:"{{ data.name }}_Resume.pdf",
-
-        image:{
-            type:"jpeg",
-            quality:1
-        },
-
-        html2canvas:{
-            scale:3,
-            useCORS:true
-        },
-
-        jsPDF:{
-            unit:"in",
-            format:"a4",
-            orientation:"portrait"
-        }
-
-    };
-
-    html2pdf()
-
-    .set(options)
-
-    .from(element)
-
-    .save()
-
-    .then(()=>{
-
-        button.style.display="flex";
-
-        document.getElementById("downloadPopup").style.display="flex";
-
-    });
-
-}
-
-
-
-function closePopup(){
-
-    document.getElementById("downloadPopup").style.display="none";
-
-}
-
-
-
-
-</script>
-
 
 </body>
-
 
 </html>

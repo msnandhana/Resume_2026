@@ -7,18 +7,7 @@ app = Flask(__name__)
 # CONFIGURATION
 # -----------------------------
 app.config["SECRET_KEY"] = "resume_builder_secret"
-app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///database.db"
-app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
-# -----------------------------
-# PHOTO UPLOAD (Vercel Compatible)
-# -----------------------------
-photo_path = None
-
-
-# Vercel uses a read-only filesystem,
-# so uploaded images are not saved locally.
-# Photo upload is disabled for deployment.
 
 
 # -----------------------------
@@ -103,11 +92,6 @@ def generate():
 
     template = request.form.get("template", "modern")
 
-    # -----------------------------
-    # PHOTO UPLOAD
-    # -----------------------------
-    photo = request.files.get("photo")
-    photo_path = None
 
 
     # -----------------------------
@@ -134,8 +118,6 @@ def generate():
         "certifications": certifications,
         "achievements": achievements,
         "languages": languages,
-
-        "photo": photo_path
 
     }
 

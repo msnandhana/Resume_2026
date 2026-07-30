@@ -58,8 +58,6 @@ class Resume(db.Model):
 
     languages = db.Column(db.Text)
 
-    photo = db.Column(db.String(250))
-
     template = db.Column(db.String(30), default="modern")
 
     created_at = db.Column(db.DateTime, server_default=db.func.now())
